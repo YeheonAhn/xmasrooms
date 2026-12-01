@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -64,6 +65,12 @@ public sealed class ExitDoor : MonoBehaviour
 
         interactionPrompt.enabled = false;
         ShowMessage("GAME CLEAR", true);
+        Invoke(nameof(ReturnToMainScene), 3f);
+    }
+
+    private void ReturnToMainScene()
+    {
+        SceneManager.LoadScene("MainScene");
     }
 
     private void CreateInteractionPrompt()
